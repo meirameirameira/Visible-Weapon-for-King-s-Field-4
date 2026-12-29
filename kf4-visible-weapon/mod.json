@@ -1,0 +1,16 @@
+{
+  "name": "Visible Weapon",
+  "version": "0.3.1",
+  "description": "Shows the equipped weapon in hand at all times, not only while attacking, with the game's own models. The adjusting mode (F7) places each weapon inside the game and saves by itself.",
+  "holyland": "0.4.0",
+  "api": 1,
+  "plugin": { "windows-x64": "bin/windows-x64/visible_weapon.dll" },
+  "settings": [
+    { "key": "enabled", "label": "Show the Weapon", "type": "toggle", "default": 1,
+      "help": "Off: the weapon shows only while attacking, as in the original game." },
+    { "key": "sway", "label": "Walking Sway", "type": "choice", "choices": ["Off", "Light", "Strong"], "default": 1,
+      "help": "How much the weapon sways as you walk." },
+    { "key": "adjust_key", "label": "Adjusting Mode Key", "type": "choice", "choices": ["F7", "F6", "F9", "F10", "Insert"], "default": 0,
+      "help": "Opens and closes the adjusting mode during play. It is a list because Holyland has only 16 keys for all mods together." }
+  ]
+}

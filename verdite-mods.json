@@ -1,0 +1,22 @@
+{
+  "$schema": "https://verdite.org/schema/verdite-mods-1.json",
+  "mods": [
+    {
+      "id": "kf4-visible-weapon",
+      "game": "holyland",
+      "summary": "Keeps your equipped weapon visible in hand at all times, not only while attacking.",
+      "about": "Shows the equipped weapon in hand while you explore, using the game's own models.\n\nOne-handed weapons show one arm at rest, while two-handed weapons, bows and crossbows keep both.\n\nEvery weapon comes with a hand-tuned position. To change one, press F7 during play to open the adjusting mode, where you can move, turn and pose each weapon with the keyboard and mouse. Your changes are saved when you close it, and any weapon can be put back to its default. Weapons that share a model share a position.\n\nThe mod's settings turn it on or off, set how much the weapon sways as you walk (Off, Light or Strong) and choose another key for the adjusting mode.\n\nNeeds Holyland 0.4.0 or newer; tested on 0.4.7.",
+      "categories": ["graphics"],
+      "screenshots": [
+        { "file": "docs/images/banner.png", "caption": "The Moonlight Sword in hand" },
+        { "file": "docs/images/before.png", "caption": "Original game: no weapon in view" },
+        { "file": "docs/images/after.png", "caption": "With the mod: the weapon stays in hand" },
+        { "file": "docs/images/one-handed.png", "caption": "A one-handed weapon: the Short Sword" },
+        { "file": "docs/images/two-handed.png", "caption": "A two-handed weapon: the Crescent Ax" },
+        { "file": "docs/images/bow.png", "caption": "A bow" },
+        { "file": "docs/images/adjusting-mode.png", "caption": "The adjusting mode (F7), to place each weapon your way" }
+      ],
+      "download": "kf4-visible-weapon-*.zip"
+    }
+  ]
+}

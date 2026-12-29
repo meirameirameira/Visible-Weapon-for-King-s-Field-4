@@ -1,0 +1,3 @@
+# build.sh runs in Git Bash: it must keep LF line endings
+*.sh text eol=lf
+*.dll binary
