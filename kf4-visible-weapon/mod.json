@@ -1,6 +1,6 @@
 {
   "name": "Visible Weapon",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "Shows the equipped weapon in hand at all times, not only while attacking, with the game's own models. The adjusting mode (F7) places each weapon inside the game and saves by itself.",
   "holyland": "0.4.0",
   "api": 1,

@@ -58,6 +58,7 @@ static void (*original_set_up)(ModelInstance *, char **, char **);
 static const PlayerItemDef *weapon_defs;
 static ModelInstance *arm; /* the arm's model (static in the game: seen as it is set up) */
 static int loading;
+static int models_queued; /* the frame drawn but not yet sent reads the models' memory (draw_arm) */
 
 static RestPose poses[MODELS], defaults[MODELS];
 static int unsaved;
@@ -571,6 +572,7 @@ static int on_frame(HlMod *mod, HlEvent event, void *data, void *user) {
     (void)mod, (void)event, (void)data, (void)user;
     last = now;
     __atomic_store_n(&last_frame_at, now, __ATOMIC_RELEASE);
+    models_queued = 0; /* (that frame has been sent: load_again waits for it) */
     test_show(now);
     if (wanted && !editing && may_load()) {
         editing = 1;
@@ -627,8 +629,9 @@ static int on_frame(HlMod *mod, HlEvent event, void *data, void *user) {
         *loaded_gauntlet = -1;
         load_again();
     }
-    /* the weapon the mode shows loaded, or the player's own back */
-    if (*loaded_weapon != (editing ? edit_weapon : player->weapon) && may_load()) {
+    /* the weapon the mode shows loaded, or the player's own back, and what load_models put off */
+    if ((*loaded_weapon != (editing ? edit_weapon : player->weapon) ||
+         *loaded_gauntlet != player->equipment[EQUIP_GAUNTLET]) && may_load()) {
         load_again();
     }
     return 0;
@@ -645,10 +648,19 @@ static void set_up_skinned(ModelInstance *model, char **file, char **memory) {
     }
 }
 
-/* The adjusting mode's weapon loaded in place of the player's */
+/* The adjusting mode's weapon loaded in place of the player's.
+
+   The game loads after drawing a frame and before sending it (a swap on the hands' key, a menu's request). With no
+   attack under way its own frame has no weapon in it, but the mod's has: the models loaded then would be written over
+   what that frame is about to draw, and VU1 would run garbage. So the load is put off to the next frame's start
+   (on_frame), once the frame has been sent. Not with no models loaded (HeldWeapon_Init): nothing drawn is waiting */
 static void load_models(void) {
     u8 weapon = player->weapon;
 
+    if (models_queued && *loaded_weapon >= 0) {
+        return;
+    }
+    models_queued = 0;
     if (editing) {
         player->weapon = (u8)edit_weapon;
     }
@@ -822,6 +834,7 @@ static void draw_arm(void) {
     memcpy(&arm->rotation, &player->rotation, sizeof(arm->rotation));
     player->item_action_step = 1;
     player->weapon = (u8)weapon;
+    models_queued = 1;
     original_draw();
     player->item_action_step = step;
     player->weapon = held_weapon;
